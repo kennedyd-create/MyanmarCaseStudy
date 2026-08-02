@@ -227,6 +227,17 @@ details.working[open] > summary::before { content:'▾ '; }
 .acc.acc-done .acc-head { background:linear-gradient(90deg,#d1fae5 0%,#ecfdf5 60%,#f8fefb 100%); }
 .dark .acc.acc-done .acc-head { background:linear-gradient(90deg,#0d2c22 0%,#111c19 70%); }
 
+/* sub-tab strip label */
+.subnav-label { display:flex; align-items:baseline; justify-content:center; gap:.6rem; flex-wrap:wrap;
+  text-align:center; margin-bottom:.5rem; }
+.subnav-label-text { font-family:'Manrope',sans-serif; font-weight:800; font-size:1.05rem; color:#002066;
+  letter-spacing:-.01em; }
+.dark .subnav-label-text { color:#93c5fd; }
+.subnav-label-text::before { content:'▾ '; color:#be3323; }
+.subnav-label-hint { font-family:'JetBrains Mono',monospace; font-size:.62rem; letter-spacing:.14em;
+  text-transform:uppercase; color:#64748b; }
+.dark .subnav-label-hint { color:#94a3b8; }
+
 /* sub-tabs */
 .subnav { display:flex; gap:.4rem; overflow-x:auto; min-width:0; max-width:100%; padding:.35rem; margin-bottom:1.25rem;
   background:#c5daf0; border:1px solid #93b8dd; border-radius:.7rem; scrollbar-width:thin; }
@@ -244,9 +255,25 @@ details.working[open] > summary::before { content:'▾ '; }
 .subtab.done .subtab-n { background:#10b981; color:#fff; }
 .dark .subtab .subtab-n { background:#334155; color:#94a3b8; }
 
-/* master badge seals */
-.seal.master { width:3.1rem; height:3.1rem; flex:0 0 3.1rem; }
-.seal.master.earned { border-color:#fff; box-shadow:0 0 0 3px rgba(197,160,89,.45), 0 0 18px rgba(253,224,71,.5); }
+/* sub-badge metal tones */
+.seal.tone-green.earned  { border-color:#86efac; background:radial-gradient(circle at 32% 28%,#86efac,#15803d 78%); box-shadow:0 0 0 3px rgba(34,197,94,.25); }
+.seal.tone-bronze.earned { border-color:#f0c48a; background:radial-gradient(circle at 32% 28%,#f0c48a,#a9701f 78%); box-shadow:0 0 0 3px rgba(180,118,46,.3); }
+.seal.tone-silver.earned { border-color:#f4f7fb; background:radial-gradient(circle at 32% 28%,#f4f7fb,#8794a5 78%); box-shadow:0 0 0 3px rgba(154,167,182,.35); }
+.seal.tone-gold.earned   { border-color:#fde047; background:radial-gradient(circle at 32% 28%,#fdf0a8,#c5941f 78%); box-shadow:0 0 0 3px rgba(212,166,60,.35); }
+.seal.earned span { color:#2a1e05; text-shadow:0 1px 0 rgba(255,255,255,.45); }
+.seal.tone-green.earned span { color:#052e16; }
+.seal.tone-silver.earned span { color:#1e293b; }
+
+/* master medals */
+.mseal { display:flex; flex-direction:column; align-items:center; width:4.1rem; flex:0 0 auto;
+  filter:grayscale(.85) opacity(.6); transition:filter .5s, transform .5s; }
+@media(min-width:768px){ .mseal { width:5rem; } }
+.mseal.earned { filter:none; transform:translateY(-2px); }
+.mseal-svg { width:100%; height:auto; display:block; }
+.mseal.earned .mseal-svg { filter:drop-shadow(0 4px 10px rgba(0,0,0,.45)); }
+.mseal-cap { display:none; }
+@keyframes medalIn { 0%{transform:scale(.3) rotate(-30deg);opacity:0} 60%{transform:scale(1.15) rotate(6deg);opacity:1} 100%{transform:scale(1) rotate(0);opacity:1} }
+.mseal.pop { animation:medalIn .8s cubic-bezier(.2,1.3,.4,1); }
 
 /* locked strands */
 .lockwrap { position:relative; }
@@ -359,12 +386,18 @@ input[type=range] { height:1.5rem; }
   </div>
 
   <!-- Badge rail -->
-  <div class="relative z-10 mt-5 pt-4 border-t border-white/15 flex items-center gap-3">
-    <span class="font-mono text-[10px] uppercase tracking-widest text-blue-200 shrink-0 hidden sm:block">Badge case</span>
-    <div class="flex gap-2 overflow-x-auto custom-scrollbar pb-1" id="seals"></div>
-    <div class="hidden md:block flex-1 max-w-[220px] ml-auto">
-      <div class="h-2 rounded-full bg-white/15 overflow-hidden"><div id="xpBar" class="h-full bg-gradient-to-r from-[#c5a059] to-[#fde047] transition-all duration-700" style="width:0%"></div></div>
-      <div class="font-mono text-[9px] text-blue-200 mt-1 text-right" id="xpNext">250 XP to Level 2</div>
+  <div class="relative z-10 mt-5 pt-4 border-t border-white/15">
+    <div class="flex items-center gap-3">
+      <span class="font-mono text-[10px] uppercase tracking-widest text-blue-200 shrink-0 hidden sm:block">Badge case</span>
+      <div class="flex gap-2 overflow-x-auto custom-scrollbar pb-1" id="seals"></div>
+      <div class="hidden md:block flex-1 max-w-[200px] ml-auto">
+        <div class="h-2 rounded-full bg-white/15 overflow-hidden"><div id="xpBar" class="h-full bg-gradient-to-r from-[#c5a059] to-[#fde047] transition-all duration-700" style="width:0%"></div></div>
+        <div class="font-mono text-[9px] text-blue-200 mt-1 text-right" id="xpNext">250 XP to Level 2</div>
+      </div>
+    </div>
+    <div class="mt-4 pt-4 border-t border-white/10">
+      <div class="font-mono text-[9px] uppercase tracking-[0.2em] text-blue-200/70 text-center mb-2">Major awards</div>
+      <div class="flex justify-center items-start gap-5 md:gap-10" id="masterSeals"></div>
     </div>
   </div>
 </header>
@@ -437,6 +470,10 @@ input[type=range] { height:1.5rem; }
   </div>
 
   
+  <div class="subnav-label">
+    <span class="subnav-label-text">Activities</span>
+    <span class="subnav-label-hint">Click a tab to open each one</span>
+  </div>
   <div class="subnav" id="subnav-briefing"></div>
 
   <div class="subpanel glass-card p-5 md:p-7" data-group="briefing" data-act="video" data-label="Video">
@@ -1525,23 +1562,23 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const BADGES=[
-  {id:'briefed',  name:'Briefed',            icon:'🎧', strand:'Briefing'},
-  {id:'vocab',    name:'Word Miner',         icon:'🃏', strand:'Investigate'},
-  {id:'evidence', name:'Evidence Hunt',      icon:'🔍', strand:'Investigate'},
-  {id:'quiz',     name:'Close Reader',       icon:'📖', strand:'Investigate'},
-  {id:'critical', name:'Critical Thinker',   icon:'🧠', strand:'Investigate'},
-  {id:'ratio',    name:'Ratio',              icon:'📊', strand:'Analyse'},
-  {id:'scale',    name:'Scale',              icon:'🗺️', strand:'Analyse'},
-  {id:'energy',   name:'Energy',             icon:'⚡', strand:'Analyse'},
-  {id:'logistics',name:'Logistics',          icon:'📦', strand:'Analyse'},
-  {id:'stats',    name:'Statistics & Chance',icon:'🎲', strand:'Analyse'},
-  {id:'plan',     name:'Plan It',            icon:'🗂️', strand:'Communicate'},
-  {id:'report',   name:'The Report',         icon:'✍️', strand:'Communicate'},
-  {id:'editor',   name:'Precision Editor',   icon:'🔧', strand:'Communicate'},
-  {id:'audience', name:'Audience Switch',    icon:'🎭', strand:'Communicate'},
-  {id:'m_reading',  name:'MASTER INVESTIGATOR', icon:'🏆', strand:'Master', master:true, of:['vocab','evidence','quiz','critical']},
-  {id:'m_numeracy', name:'MASTER ANALYST',      icon:'🏆', strand:'Master', master:true, of:['ratio','scale','energy','logistics','stats']},
-  {id:'m_writing',  name:'MASTER COMMUNICATOR',icon:'🏆', strand:'Master', master:true, of:['plan','report','editor','audience']}
+  {id:'briefed',  name:'Briefed',            icon:'🎧', strand:'Briefing',    tone:'green'},
+  {id:'vocab',    name:'Word Miner',         icon:'🃏', strand:'Investigate', tone:'bronze'},
+  {id:'evidence', name:'Evidence Hunt',      icon:'🔍', strand:'Investigate', tone:'bronze'},
+  {id:'quiz',     name:'Close Reader',       icon:'📖', strand:'Investigate', tone:'bronze'},
+  {id:'critical', name:'Critical Thinker',   icon:'🧠', strand:'Investigate', tone:'bronze'},
+  {id:'ratio',    name:'Ratio',              icon:'📊', strand:'Analyse',     tone:'silver'},
+  {id:'scale',    name:'Scale',              icon:'🗺️', strand:'Analyse',     tone:'silver'},
+  {id:'energy',   name:'Energy',             icon:'⚡', strand:'Analyse',     tone:'silver'},
+  {id:'logistics',name:'Logistics',          icon:'📦', strand:'Analyse',     tone:'silver'},
+  {id:'stats',    name:'Statistics & Chance',icon:'🎲', strand:'Analyse',     tone:'silver'},
+  {id:'plan',     name:'Plan It',            icon:'🗂️', strand:'Communicate', tone:'gold'},
+  {id:'report',   name:'The Report',         icon:'✍️', strand:'Communicate', tone:'gold'},
+  {id:'editor',   name:'Precision Editor',   icon:'🔧', strand:'Communicate', tone:'gold'},
+  {id:'audience', name:'Audience Switch',    icon:'🎭', strand:'Communicate', tone:'gold'},
+  {id:'m_reading',  name:'INVESTIGATE',  word:'INVESTIGATE',  icon:'🔎', strand:'Master', master:true, tone:'bronze', of:['vocab','evidence','quiz','critical']},
+  {id:'m_numeracy', name:'ANALYSE',      word:'ANALYSE',      icon:'📊', strand:'Master', master:true, tone:'silver', of:['ratio','scale','energy','logistics','stats']},
+  {id:'m_writing',  name:'COMMUNICATE',  word:'COMMUNICATE',  icon:'✍️', strand:'Master', master:true, tone:'gold', of:['plan','report','editor','audience']}
 ];
 const SUBS=BADGES.filter(b=>!b.master), MASTERS=BADGES.filter(b=>b.master);
 const RANKS=[[0,'Trainee'],[500,'Field Observer'],[1100,'Data Analyst'],[1900,'Seismologist'],[2900,'Chief Seismologist']];
@@ -1988,10 +2025,16 @@ function tickStreak(){
 
 /* ---------- badges ---------- */
 function paintBadges(){
-  $('#seals').innerHTML=BADGES.map(b=>
-    `<div class="seal ${S.badges[b.id]?'earned':''} ${b.master?'master':''}" id="seal-${b.id}" title="${b.name}">
-       <span style="font-size:${b.master?'1.15rem':'.95rem'};${S.badges[b.id]?'':'filter:grayscale(1);opacity:.45'}">${S.badges[b.id]?(b.master?'🏆':'⭐'):b.icon}</span>
-     </div>`).join('');
+  $('#seals').innerHTML=SUBS.map(b=>{
+    const got=!!S.badges[b.id];
+    return `<div class="seal tone-${b.tone} ${got?'earned':''}" id="seal-${b.id}" title="${b.name} — ${b.strand}">
+       <span style="font-size:.95rem;${got?'':'filter:grayscale(1);opacity:.45'}">${got?'★':b.icon}</span>
+     </div>`;}).join('');
+  $('#masterSeals').innerHTML=MASTERS.map(m=>{
+    const got=!!S.badges[m.id], have=m.of.filter(x=>S.badges[x]).length;
+    return `<div class="mseal ${got?'earned':''}" id="seal-${m.id}" title="${m.word} — ${have}/${m.of.length} badges">
+      ${medalSVG(m,got,have)}
+      <div class="mseal-cap">${have}/${m.of.length}</div></div>`;}).join('');
   const n=BADGES.filter(b=>S.badges[b.id]).length;
   $('#badge-count').textContent=n;
   const sb=$('#statBadges'); if(sb) sb.textContent=n+'/'+BADGES.length;
@@ -2004,6 +2047,43 @@ function paintBadges(){
   });
   refreshSubTabs();
   paintDebrief();
+}
+const METAL={
+  bronze:{a:'#f0c48a',b:'#b4762e',c:'#7d4d14',band:'#8a5a1c',ring:'rgba(255,235,205,.55)'},
+  silver:{a:'#f4f7fb',b:'#9aa7b6',c:'#6b7787',band:'#6f7c8c',ring:'rgba(255,255,255,.7)'},
+  gold:  {a:'#fdf0a8',b:'#d4a63c',c:'#9a6f10',band:'#9c7115',ring:'rgba(255,248,214,.6)'}
+};
+function medalSVG(m,got,have){
+  const M=METAL[m.tone]||METAL.gold, id=m.id;
+  const word=m.word||m.name;
+  const len=Math.min(84, 84);
+  return `<svg viewBox="0 0 100 108" class="mseal-svg" role="img" aria-label="${word} major award${got?', earned':', locked'}">
+    <defs>
+      <linearGradient id="mg-${id}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="${got?M.a:'#c9d3de'}"/>
+        <stop offset=".5" stop-color="${got?M.b:'#9aa6b4'}"/>
+        <stop offset="1" stop-color="${got?M.c:'#78848f'}"/>
+      </linearGradient>
+      <linearGradient id="mb-${id}" x1="0" x2="1">
+        <stop offset="0" stop-color="${got?M.c:'#6c7885'}"/>
+        <stop offset=".5" stop-color="${got?M.band:'#7c8895'}"/>
+        <stop offset="1" stop-color="${got?M.c:'#6c7885'}"/>
+      </linearGradient>
+    </defs>
+    <path d="M31 4 L44 30 L30 34 Z" fill="${got?M.c:'#7d8894'}" opacity=".9"/>
+    <path d="M69 4 L56 30 L70 34 Z" fill="${got?M.c:'#7d8894'}" opacity=".9"/>
+    <circle cx="50" cy="60" r="42" fill="url(#mg-${id})" stroke="${got?'#fff':'#aab5c1'}" stroke-width="2"/>
+    <circle cx="50" cy="60" r="35" fill="none" stroke="${got?M.ring:'rgba(255,255,255,.35)'}" stroke-width="1.5"/>
+    <text x="50" y="46" text-anchor="middle" font-size="17" opacity="${got?1:.5}">${got?m.icon:'🔒'}</text>
+    <rect x="3" y="52" width="94" height="18" rx="2" fill="url(#mb-${id})" stroke="${got?'rgba(255,255,255,.45)':'rgba(255,255,255,.25)'}" stroke-width="1"/>
+    <path d="M3 52 L-1 61 L3 70 Z" fill="${got?M.c:'#6c7885'}"/>
+    <path d="M97 52 L101 61 L97 70 Z" fill="${got?M.c:'#6c7885'}"/>
+    <text x="50" y="65.5" text-anchor="middle" textLength="86" lengthAdjust="spacingAndGlyphs"
+          font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#fff"
+          letter-spacing="0.5">${word}</text>
+    <text x="50" y="86" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8"
+          fill="${got?'rgba(255,255,255,.85)':'rgba(255,255,255,.6)'}">${got?'AWARDED':have+' / '+m.of.length}</text>
+  </svg>`;
 }
 function award(id){
   if(S.badges[id])return;
@@ -2021,8 +2101,8 @@ function checkMasters(){
     if(S.badges[m.id]) return;
     if(!m.of.every(x=>S.badges[x])) return;
     S.badges[m.id]=Date.now(); save(true); addXP(250); paintBadges();
-    const el=$('#seal-'+m.id); if(el){ el.classList.add('seal-pop'); setTimeout(()=>el.classList.remove('seal-pop'),700); }
-    setTimeout(()=>toast(m.name,'MAJOR BADGE  +250 XP','🏆'),900);
+    const el=$('#seal-'+m.id); if(el){ el.classList.add('pop'); setTimeout(()=>el.classList.remove('pop'),900); }
+    setTimeout(()=>toast(m.word+' — major award unlocked','+250 XP','🏆'),900);
     spike();
   });
   paintMasterCards();
@@ -2031,18 +2111,18 @@ function paintMasterCards(){
   MASTERS.forEach(m=>{
     const host=$('#master-'+m.id); if(!host)return;
     const got=m.of.filter(x=>S.badges[x]).length, all=got===m.of.length;
-    host.className='rounded-xl border-2 p-4 flex items-center gap-4 transition '+
-      (all?'border-whs-gold bg-gradient-to-br from-amber-50 to-yellow-100 dark:from-amber-900/30 dark:to-yellow-900/20 shadow-lg'
-          :'border-dashed border-slate-300 dark:border-slate-600 bg-white/60 dark:bg-slate-800/50');
+    const M=METAL[m.tone];
+    host.className='rounded-xl border-2 p-3 flex items-center gap-3 transition '+
+      (all?'shadow-lg':'border-dashed border-slate-300 dark:border-slate-600 bg-white/60 dark:bg-slate-800/50');
+    host.style.borderColor = all?M.b:'';
+    host.style.background  = all?`linear-gradient(135deg,${M.a}33,${M.b}22)`:'';
     host.innerHTML=`
-      <div class="w-14 h-14 rounded-full grid place-items-center text-3xl shrink-0 ${all?'shadow':''}"
-           style="${all?'background:radial-gradient(circle at 32% 28%,#fde047,#c5a059 78%)':'background:#e2e8f0'}">
-        ${all?'🏆':'🔒'}</div>
+      <div class="w-16 shrink-0">${medalSVG(m,all,got)}</div>
       <div class="flex-1 min-w-0">
-        <div class="font-black text-sm ${all?'text-whs-goldtext dark:text-yellow-400':'text-slate-500'}">${m.name}</div>
-        <div class="font-mono text-[10px] text-slate-500 mb-1.5">${got} of ${m.of.length} badges${all?' — earned, +250 XP':''}</div>
+        <div class="font-black text-sm" style="color:${all?M.c:'#64748b'}">${m.word} ${all?'AWARD':'award'}</div>
+        <div class="font-mono text-[10px] text-slate-500 mb-1.5">${got} of ${m.of.length} badges${all?' — earned, +250 XP':' — collect them all'}</div>
         <div class="h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
-          <div class="h-full transition-all duration-500 ${all?'bg-gradient-to-r from-whs-gold to-yellow-300':'bg-slate-400'}" style="width:${got/m.of.length*100}%"></div></div>
+          <div class="h-full transition-all duration-500" style="width:${got/m.of.length*100}%;background:${all?`linear-gradient(90deg,${M.b},${M.a})`:'#94a3b8'}"></div></div>
       </div>`;
   });
 }
@@ -2914,13 +2994,14 @@ function meter(){
    ============================================================ */
 function paintDebrief(){
   const list=$('#scoreList'); if(!list)return;
+  const DOT={green:'#16a34a',bronze:'#b4762e',silver:'#8e9aa8',gold:'#c5941f'};
   list.innerHTML=BADGES.map(b=>{
-    const got=!!S.badges[b.id];
-    return `<div class="flex items-center gap-3 px-4 py-2.5 border-b border-slate-200 dark:border-slate-700 last:border-0 ${got?'bg-amber-50/60 dark:bg-amber-900/10':''}">
-      <span class="text-lg">${got?'⭐':'🔒'}</span>
-      <span class="flex-1 font-bold text-sm text-slate-700 dark:text-slate-300">${b.name}</span>
+    const got=!!S.badges[b.id], col=DOT[b.tone]||'#94a3b8';
+    return `<div class="flex items-center gap-3 px-4 ${b.master?'py-3':'py-2.5'} border-b border-slate-200 dark:border-slate-700 last:border-0 ${b.master?'bg-slate-50 dark:bg-slate-800/60':''}">
+      <span class="w-3 h-3 rounded-full shrink-0" style="background:${got?col:'transparent'};border:2px solid ${got?col:'#cbd5e1'}"></span>
+      <span class="flex-1 ${b.master?'font-black text-[13px] tracking-wide':'font-bold text-sm'} text-slate-700 dark:text-slate-300">${b.master?'🏆 '+b.word+' AWARD':b.name}</span>
       <span class="font-mono text-[10px] uppercase tracking-widest text-slate-400">${b.strand}</span>
-      <span class="font-mono text-xs font-bold ${got?'text-whs-goldtext dark:text-yellow-400':'text-slate-400'}">${got?'earned':'—'}</span>
+      <span class="font-mono text-xs font-bold" style="color:${got?col:'#94a3b8'}">${got?'earned':'—'}</span>
     </div>`;}).join('');
   const n=BADGES.filter(b=>S.badges[b.id]).length,all=n===BADGES.length;
   const bs=$('#bigSeal');
