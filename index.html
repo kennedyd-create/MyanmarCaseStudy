@@ -191,6 +191,7 @@ details.working[open] > summary::before { content:'▾ '; }
 .subtab.done .subtab-n { background:#10b981; color:#fff; font-size:.72rem; font-weight:900;
   box-shadow:0 0 0 2px rgba(16,185,129,.25); }
 .subtab.done.active .subtab-n { background:#059669; }
+.subtab-ico { font-size:.95em; line-height:1; }
 .subtab-frac { font-family:'JetBrains Mono',monospace; font-size:.62rem; font-weight:700;
   padding:.05rem .32rem; border-radius:9999px; background:#cbd5e1; color:#475569; }
 .dark .subtab-frac { background:#334155; color:#cbd5e1; }
@@ -206,10 +207,31 @@ details.working[open] > summary::before { content:'▾ '; }
 .videowrap iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
 
 /* feedback boxes */
-.fb-area { width:100%; min-height:7rem; resize:vertical; padding:.9rem; border:2px dashed #a78bfa; border-radius:.5rem;
-  line-height:1.55; font-size:.92rem; background:#faf5ff; color:#3b0764; font-family:'Manrope',sans-serif; }
-.fb-area:focus { border-style:solid; border-color:#7c3aed; outline:none; box-shadow:0 0 0 3px rgba(124,58,237,.15); }
-.dark .fb-area { background:#1a1327; border-color:#6d28d9; color:#e9d5ff; }
+.fb-area { width:100%; min-height:7rem; resize:vertical; padding:.9rem; border:2px dashed #ef4444; border-radius:.5rem;
+  line-height:1.55; font-size:.92rem; background:#fff; color:#7f1d1d; font-family:'Manrope',sans-serif;
+  transition:border-color .3s, background-color .3s, box-shadow .3s; }
+.fb-area:focus { border-style:solid; border-color:#dc2626; outline:none; box-shadow:0 0 0 3px rgba(220,38,38,.15); }
+.dark .fb-area { background:#140a0c; border-color:#b91c1c; color:#fecaca; }
+.fb-area.fb-good { border-style:solid; border-color:#16a34a; background:#fff; color:#14532d; }
+.fb-area.fb-good:focus { border-color:#15803d; box-shadow:0 0 0 3px rgba(22,163,74,.18); }
+.dark .fb-area.fb-good { background:#08160e; border-color:#22c55e; color:#bbf7d0; }
+
+/* step ③ block flips red -> green with the box */
+.instruct.instruct-todo { background:linear-gradient(135deg,#fee2e2 0%,#fef2f2 100%); border-color:#fca5a5;
+  border-left-color:#dc2626; }
+.dark .instruct.instruct-todo { background:linear-gradient(135deg,#2c1416 0%,#1f1214 100%); border-color:#7f1d1d; border-left-color:#ef4444; }
+.instruct.instruct-todo p, .instruct.instruct-todo li { color:#7f1d1d; }
+.dark .instruct.instruct-todo p, .dark .instruct.instruct-todo li { color:#fecaca; }
+.instruct.instruct-todo b { color:#991b1b; } .dark .instruct.instruct-todo b { color:#fca5a5; }
+.instruct.instruct-todo .instruct-label { color:#991b1b; background:#fecaca; }
+.dark .instruct.instruct-todo .instruct-label { color:#fecaca; background:#7f1d1d; }
+
+/* status chip on the feedback box */
+.fb-status { display:inline-flex; align-items:center; gap:.4rem; font-family:'JetBrains Mono',monospace;
+  font-size:.65rem; letter-spacing:.1em; text-transform:uppercase; font-weight:700;
+  padding:.25rem .6rem; border-radius:9999px; margin-top:.5rem; }
+.fb-status.bad { background:#fecaca; color:#991b1b; } .dark .fb-status.bad { background:#7f1d1d; color:#fecaca; }
+.fb-status.good { background:#bbf7d0; color:#166534; } .dark .fb-status.good { background:#14532d; color:#bbf7d0; }
 .fb-sig { display:flex; align-items:center; gap:.4rem; font-size:.72rem; font-family:'JetBrains Mono',monospace; }
 .fb-sig.ok { color:#059669; font-weight:700; } .fb-sig.no { color:#94a3b8; }
 
@@ -433,7 +455,6 @@ input[type=range] { height:1.5rem; }
       </p>
     </div>
 
-    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-2" id="briefTracker"></div>
     <div class="h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden mt-4">
       <div id="briefBar" class="h-full bg-gradient-to-r from-rose-500 to-whs-gold transition-all duration-500" style="width:0%"></div>
     </div>
@@ -472,7 +493,7 @@ input[type=range] { height:1.5rem; }
   
   <div class="subnav-label">
     <span class="subnav-label-text">Activities</span>
-    <span class="subnav-label-hint">Click a tab to open each one</span>
+    <span class="subnav-label-hint">Click a tab to open it &middot; a tab turns green when it is done</span>
   </div>
   <div class="subnav" id="subnav-briefing"></div>
 
@@ -2485,31 +2506,22 @@ document.addEventListener('click',e=>{
 /* ---------- briefing progress ---------- */
 const ACTS=[
   {id:'video', label:'Briefing video', icon:'🎬', done:()=>!!S.brief.video,
-   txt:()=>S.brief.video?'Watched':'Not watched yet'},
+   txt:()=>S.brief.video?'Watched':'Not watched yet', short:()=>S.brief.video?'watched':'to watch'},
   {id:'map',   label:'Map stations',  icon:'🗺️', done:()=>S.brief.map.length>=PLACES.length,
-   txt:()=>`${S.brief.map.length} / ${PLACES.length} logged`},
+   txt:()=>`${S.brief.map.length} / ${PLACES.length} logged`, short:()=>`${S.brief.map.length}/${PLACES.length}`},
   {id:'plates',label:'Tectonic plates',icon:'🧩', done:()=>S.brief.plates.length>=PLATEDATA.length,
-   txt:()=>`${S.brief.plates.length} / ${PLATEDATA.length} found`},
+   txt:()=>`${S.brief.plates.length} / ${PLATEDATA.length} found`, short:()=>`${S.brief.plates.length}/${PLATEDATA.length}`},
   {id:'slip',  label:'Rupture sim',   icon:'⚡', done:()=>!!S.brief.slip,
-   txt:()=>S.brief.slip?'Watched':'Not run yet'},
+   txt:()=>S.brief.slip?'Watched':'Not run yet', short:()=>S.brief.slip?'run':'to run'},
   {id:'time',  label:'Timeline',      icon:'⏱️', done:()=>S.brief.time.length>=TIMEDATA.length,
-   txt:()=>`${S.brief.time.length} / ${TIMEDATA.length} opened`},
+   txt:()=>`${S.brief.time.length} / ${TIMEDATA.length} opened`, short:()=>`${S.brief.time.length}/${TIMEDATA.length}`},
   {id:'sort',  label:'Impact sorter', icon:'⚖️', done:()=>SORTITEMS.every((it,i)=>S.brief.sort[i]===it.a),
-   txt:()=>`${SORTITEMS.filter((it,i)=>S.brief.sort[i]===it.a).length} / ${SORTITEMS.length} sorted`}
+   txt:()=>`${SORTITEMS.filter((it,i)=>S.brief.sort[i]===it.a).length} / ${SORTITEMS.length} sorted`,
+   short:()=>`${SORTITEMS.filter((it,i)=>S.brief.sort[i]===it.a).length}/${SORTITEMS.length}`}
 ];
 function briefDone(){ return ACTS.filter(a=>a.done()).length; }
 function paintBrief(){
-  const t=$('#briefTracker'); if(!t)return;
-  t.innerHTML=ACTS.map(a=>{
-    const d=a.done();
-    return `<button class="act-card ${d?'complete':''} p-3 flex items-center gap-2 w-full text-left" data-openacc="${a.id}">
-      <span class="text-lg">${a.icon}</span>
-      <div class="flex-1 min-w-0">
-        <div class="font-bold text-xs text-whs-dark dark:text-blue-300 truncate">${a.label}</div>
-        <div class="font-mono text-[10px] ${d?'text-emerald-600':'text-slate-500'}">${a.txt()}</div>
-      </div>
-      <span class="text-sm">${d?'✅':'⬜'}</span>
-    </button>`;}).join('');
+  if(!$('#briefProgress'))return;
   ACTS.forEach(a=>{
     const p=$('#pill-'+a.id); if(!p)return;
     const d=a.done();
@@ -2536,14 +2548,19 @@ function buildSubTabs(group){
   if(!nav||!panels.length)return;
   nav.innerHTML=panels.map((p,i)=>{
     const done=subDone(p);
-    let frac='';
+    let frac='', ico='';
     if(p.dataset.nested){
       const kids=$$(`.subpanel[data-group="${p.dataset.nested}"]`);
       if(kids.length) frac=`<span class="subtab-frac">${kids.filter(subDone).length}/${kids.length}</span>`;
     }
+    if(p.dataset.act){
+      const a=ACTS.find(x=>x.id===p.dataset.act);
+      if(a){ ico=`<span class="subtab-ico">${a.icon}</span>`;
+             frac=`<span class="subtab-frac">${done?'done':a.short()}</span>`; }
+    }
     return `<button class="subtab ${done?'done':''}" data-sub="${group}" data-idx="${i}"
       aria-label="${p.dataset.label}${done?' — complete':''}">
-      <span class="subtab-n">${done?'✓':i+1}</span><span>${p.dataset.label}</span>${frac}</button>`;}).join('');
+      <span class="subtab-n">${done?'✓':i+1}</span>${ico}<span>${p.dataset.label}</span>${frac}</button>`;}).join('');
   showSub(group,(S.sub&&S.sub[group])||0);
 }
 const SUBGROUPS=['briefing','reading','numeracy','writing','report','audience'];
@@ -2881,10 +2898,11 @@ function buildWriting(){
         </div>
       </div>
 
-      <div class="instruct mt-3">
-        <span class="instruct-label">③ Paste the feedback here</span>
-        <p class="text-sm m-0 mb-2">Paste the assistant's full reply. This section is only ticked off once real feedback is in.</p>
+      <div class="instruct instruct-todo mt-3" id="fbwrap-${t.id}">
+        <span class="instruct-label" id="fblabel-${t.id}">③ Paste the feedback here</span>
+        <p class="text-sm m-0 mb-2">Paste the assistant's full reply. This section stays <b>red</b> until real feedback is in — then it turns <b>green</b> and ticks off.</p>
         <textarea class="fb-area" id="fb-${t.id}" data-fbid="${t.id}" placeholder="Paste the feedback you were given…"></textarea>
+        <div id="fbstat-${t.id}"></div>
         <div class="grid sm:grid-cols-2 gap-x-4 gap-y-1 mt-2" id="fbsig-${t.id}"></div>
       </div>`;
     $('#ta-'+t.id).value=S.writing[t.id]||'';
@@ -2972,6 +2990,20 @@ function meter(){
     if(sigBox) sigBox.innerHTML=Object.keys(SIGLABEL).map(k=>{
       const on=st.fb.sig[k];
       return `<span class="fb-sig ${on?'ok':'no'}">${on?'✓':'○'} ${SIGLABEL[k]}</span>`;}).join('');
+    const fbEl=$('#fb-'+t.id), wrap=$('#fbwrap-'+t.id), stat=$('#fbstat-'+t.id), flab=$('#fblabel-'+t.id);
+    if(fbEl){
+      const good=st.fb.ok;
+      fbEl.classList.toggle('fb-good',good);
+      if(wrap) wrap.classList.toggle('instruct-todo',!good);
+      if(flab) flab.textContent=good?'③ Feedback accepted':'③ Paste the feedback here';
+      if(stat){
+        const missing=Object.keys(SIGLABEL).filter(k=>!st.fb.sig[k]).length;
+        stat.innerHTML = good
+          ? `<span class="fb-status good">✓ Feedback accepted — this section is ticked off</span>`
+          : `<span class="fb-status bad">${st.fb.n===0?'✕ Nothing pasted yet'
+              :'✕ Doesn\u2019t look like real feedback — '+missing+' check'+(missing===1?'':'s')+' still to pass'}</span>`;
+      }
+    }
     const li=$('#ck-'+t.id);
     if(li){ const bx=li.querySelector('.check-box');
       bx.innerHTML=st.ok?'<span class="text-white text-xs font-black">✓</span>':'';
