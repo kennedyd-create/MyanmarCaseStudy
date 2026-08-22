@@ -331,6 +331,15 @@ details.working[open] > summary::before { content:'▾ '; }
 :focus-visible { outline:3px solid #c5a059; outline-offset:2px; border-radius:2px; }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important; } }
 @media print { .no-print { display:none !important; } .view { display:block !important; } body { background:#fff !important; } }
+@media print {
+  body.cert-print .view { display:none !important; }
+  body.cert-print #view-debrief { display:block !important; }
+  body.cert-print #view-debrief > *:not(#certBlock) { display:none !important; }
+  body.cert-print #certBlock { box-shadow:none !important; border:2px solid #002066 !important; background:#fff !important; }
+  body.cert-print .cert-medal-spot::before { display:none !important; }
+  body.cert-print .mseal-svg { filter:none !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  body.cert-print { background:#fff !important; }
+}
 
 .article h2 { line-height:1.15; }
 .gloss-off .gw { border-bottom:0 !important; color:inherit !important; font-weight:inherit !important; background:none !important; cursor:default; }
@@ -1455,7 +1464,7 @@ input[type=range] { height:1.5rem; }
 
 <!-- ============ VIEW: DEBRIEF ============ -->
 <div class="view hidden space-y-6" id="view-debrief" role="tabpanel">
-  <div class="glass-card p-6 md:p-10 text-center relative overflow-hidden">
+  <div id="certBlock" class="glass-card p-6 md:p-10 text-center relative overflow-hidden">
     <div class="absolute inset-3 border-2 border-whs-gold opacity-30 rounded-xl pointer-events-none"></div>
     <div class="relative">
       <div class="w-24 h-[4.7rem] mx-auto mb-4 bg-white rounded-xl p-2 shadow text-whs-dark" id="certLogo"></div>
@@ -1478,7 +1487,8 @@ input[type=range] { height:1.5rem; }
       </div>
 
       <div class="flex flex-wrap gap-3 justify-center mt-7 no-print">
-        <button id="printCert" class="px-5 py-2.5 bg-whs-dark hover:bg-blue-900 text-white font-bold rounded-lg text-sm transition shadow">🖨 Print this page</button>
+        <button id="printCert" class="px-5 py-2.5 bg-whs-dark hover:bg-blue-900 text-white font-bold rounded-lg text-sm transition shadow">🖨 Print / Save as PDF</button>
+        <button id="shareCert" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-sm transition shadow">📤 Share with my teacher</button>
         <button id="downloadAll" class="px-5 py-2.5 border-2 border-whs-dark dark:border-blue-500 text-whs-dark dark:text-blue-300 font-bold rounded-lg text-sm hover:bg-blue-50 dark:hover:bg-blue-900/20 transition">⬇ Download my whole case study</button>
         <button id="backupSave" class="px-5 py-2.5 border-2 border-emerald-600 text-emerald-700 dark:text-emerald-400 font-bold rounded-lg text-sm hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition">💾 Save a progress file</button>
         <label class="px-5 py-2.5 border-2 border-emerald-600 text-emerald-700 dark:text-emerald-400 font-bold rounded-lg text-sm hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition cursor-pointer">
@@ -1486,6 +1496,8 @@ input[type=range] { height:1.5rem; }
         <button id="switchUser" class="px-4 py-2.5 border-2 border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 font-bold rounded-lg text-xs hover:bg-slate-100 dark:hover:bg-slate-800 transition">Switch student</button>
         <button id="resetAll" class="px-4 py-2.5 border-2 border-slate-300 dark:border-slate-600 text-slate-500 font-bold rounded-lg text-xs hover:bg-slate-100 dark:hover:bg-slate-800 transition">Reset everything</button>
       </div>
+      <p class="font-mono text-[10px] text-slate-400 mt-3 no-print" id="shareHint">Share opens your device's share menu — send straight to Gmail, Google Classroom or Messages. Print / Save as PDF gives you a file to attach yourself.</p>
+      <p class="font-mono text-[10px] text-slate-400 mt-2" id="certId"></p>
     </div>
   </div>
 
@@ -2005,7 +2017,7 @@ function paintBadges(){
   $('#masterSeals').innerHTML=MASTERS.map(m=>{
     const got=!!S.badges[m.id], have=m.of.filter(x=>S.badges[x]).length;
     return `<div class="mseal ${got?'earned':''}" id="seal-${m.id}" title="${m.word} — ${have}/${m.of.length} badges">
-      ${medalSVG(m,got,have)}
+      ${medalSVG(m,got,have,'hdr')}
       <div class="mseal-cap">${have}/${m.of.length}</div></div>`;}).join('');
   const n=BADGES.filter(b=>S.badges[b.id]).length;
   $('#badge-count').textContent=n;
@@ -2025,8 +2037,8 @@ const METAL={
   silver:{a:'#f4f7fb',b:'#9aa7b6',c:'#6b7787',band:'#6f7c8c',ring:'rgba(255,255,255,.7)'},
   gold:  {a:'#fdf0a8',b:'#d4a63c',c:'#9a6f10',band:'#9c7115',ring:'rgba(255,248,214,.6)'}
 };
-function medalSVG(m,got,have){
-  const M=METAL[m.tone]||METAL.gold, id=m.id;
+function medalSVG(m,got,have,ctx){
+  const M=METAL[m.tone]||METAL.gold, id=m.id+(ctx?('-'+ctx):'');
   const word=m.word||m.name;
   const len=Math.min(84, 84);
   return `<svg viewBox="0 0 100 108" class="mseal-svg" role="img" aria-label="${word} major award${got?', earned':', locked'}">
@@ -2089,7 +2101,7 @@ function paintMasterCards(){
     host.style.borderColor = all?M.b:'';
     host.style.background  = all?`linear-gradient(135deg,${M.a}33,${M.b}22)`:'';
     host.innerHTML=`
-      <div class="w-16 shrink-0">${medalSVG(m,all,got)}</div>
+      <div class="w-16 shrink-0">${medalSVG(m,all,got,'strand')}</div>
       <div class="flex-1 min-w-0">
         <div class="font-black text-sm" style="color:${all?M.c:'#64748b'}">${m.word} ${all?'AWARD':'award'}</div>
         <div class="font-mono text-[10px] text-slate-500 mb-1.5">${got} of ${m.of.length} badges${all?' — earned, +250 XP':' — collect them all'}</div>
@@ -2983,13 +2995,49 @@ function paintDebrief(){
   if(cm) cm.innerHTML=MASTERS.map(m=>{
     const have=m.of.filter(x=>S.badges[x]).length, got=!!S.badges[m.id];
     return `<div class="cert-medal-spot ${got?'got':''}" title="${esc(m.word)} — ${have}/${m.of.length} badges">
-      <div class="mseal ${got?'earned':''}">${medalSVG(m,got,have)}</div>
+      <div class="mseal ${got?'earned':''}">${medalSVG(m,got,have,'cert')}</div>
       <div class="cert-medal-label">${have}/${m.of.length}</div></div>`;
   }).join('');
   $('#certTitle').textContent=all?'Field Seismologist':(mAll?`All 3 major awards earned`:mh?`${mh} of ${MASTERS.length} major awards earned`:'Major awards outstanding');
   $('#certLine').textContent=all?'Every task completed across briefing, reading, numeracy and writing. Print this page or download your work.'
     :mAll?`All three major awards are earned — ${BADGES.length-n} smaller badge${BADGES.length-n===1?'':'s'} still to go for full completion.`
     :`Earn every badge in a strand to unlock its major award. ${BADGES.length-n} badge${BADGES.length-n===1?'':'s'} to go.`;
+  const ci=$('#certId'); if(ci) ci.textContent='Certificate ID '+certId();
+}
+function certId(){
+  const n=BADGES.filter(b=>S.badges[b.id]).length;
+  const raw=(S.name||'')+'|'+S.xp+'|'+n;
+  let h=0; for(let i=0;i<raw.length;i++){ h=(h*31 + raw.charCodeAt(i))>>>0; }
+  return 'WHS-EQ-'+h.toString(36).toUpperCase().padStart(6,'0').slice(0,6);
+}
+function printCertificate(){
+  document.body.classList.add('cert-print');
+  setTimeout(()=>window.print(),60);
+}
+window.addEventListener('afterprint',()=>document.body.classList.remove('cert-print'));
+function certShareText(){
+  const mh=MASTERS.filter(m=>S.badges[m.id]);
+  const n=BADGES.filter(b=>S.badges[b.id]).length;
+  const who=S.name||'A student';
+  const awards=mh.length?mh.map(m=>m.word).join(', '):'none yet';
+  return `🎓 ${who} — Myanmar Earthquake Case Study\n`
+    +`Major awards earned: ${mh.length}/${MASTERS.length} (${awards})\n`
+    +`Badges: ${n}/${BADGES.length} · Rank: ${rankName()} · ${S.xp} XP\n`
+    +`Certificate ID: ${certId()}\n`
+    +`— sent from the Myanmar Earthquake Case Study app`;
+}
+async function shareCertificate(){
+  const text=certShareText();
+  if(navigator.share){
+    try{ await navigator.share({title:'My Myanmar Earthquake Case Study certificate', text}); return; }
+    catch(e){ if(e && e.name==='AbortError') return; }
+  }
+  try{
+    await navigator.clipboard.writeText(text);
+    toast('Paste it into an email or a Google Classroom comment to your teacher','Copied to clipboard','📋');
+  }catch(e){
+    alert(text);
+  }
 }
 function esc(s){return (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function downloadWork(full){
@@ -3171,7 +3219,8 @@ function bootUI(){
   $('#writeSave').addEventListener('click',()=>{save();toast('Your writing is stored','Saved','💾')});
   $('#writeDownload').addEventListener('click',()=>downloadWork(false));
   $('#downloadAll').addEventListener('click',()=>downloadWork(true));
-  $('#printCert').addEventListener('click',()=>print());
+  $('#printCert').addEventListener('click',printCertificate);
+  $('#shareCert').addEventListener('click',shareCertificate);
   $('#signinGo').addEventListener('click',()=>useProfile($('#signinName').value));
   $('#signinName').addEventListener('keydown',e=>{if(e.key==='Enter')useProfile($('#signinName').value);});
   $('#switchUser').addEventListener('click',openSignIn);
