@@ -296,9 +296,9 @@ details.working[open] > summary::before { content:'▾ '; }
 .mseal-cap { display:none; }
 
 /* certificate medal display */
-.cert-medals { display:flex; flex-wrap:wrap; justify-content:center; gap:1.4rem 2rem; margin:0.5rem auto 0; max-width:32rem; }
-.cert-medal-spot { position:relative; width:6.5rem; }
-@media(min-width:768px){ .cert-medal-spot { width:7.6rem; } }
+.cert-medals { display:flex; flex-wrap:wrap; justify-content:center; gap:1.5rem 2.2rem; margin:0.5rem auto 0; max-width:36rem; }
+.cert-medal-spot { position:relative; width:7.4rem; }
+@media(min-width:768px){ .cert-medal-spot { width:8.8rem; } }
 .cert-medal-spot::before { content:''; position:absolute; left:50%; top:38%; width:135%; padding-bottom:135%;
   transform:translate(-50%,-50%); border-radius:50%; background:radial-gradient(circle,rgba(253,224,71,.55) 0%,rgba(253,224,71,0) 70%);
   opacity:0; transition:opacity .5s; pointer-events:none; }
@@ -307,12 +307,84 @@ details.working[open] > summary::before { content:'▾ '; }
 .cert-medal-spot .mseal { width:100% !important; filter:grayscale(.88) opacity(.5); }
 .cert-medal-spot.got .mseal { filter:none; transform:translateY(-2px) scale(1.05); }
 .cert-medal-spot.got .mseal-svg { filter:drop-shadow(0 6px 14px rgba(197,160,89,.55)); }
-.cert-medal-label { font-family:'JetBrains Mono',monospace; font-size:.62rem; letter-spacing:.05em; text-align:center;
-  margin-top:.35rem; color:#94a3b8; }
+.cert-medal-label { font-family:'JetBrains Mono',monospace; font-size:.68rem; letter-spacing:.05em; text-align:center;
+  margin-top:.4rem; color:#94a3b8; }
 .cert-medal-spot.got .cert-medal-label { color:#8b6508; font-weight:700; }
 .dark .cert-medal-spot.got .cert-medal-label { color:#fde047; }
 @keyframes medalIn { 0%{transform:scale(.3) rotate(-30deg);opacity:0} 60%{transform:scale(1.15) rotate(6deg);opacity:1} 100%{transform:scale(1) rotate(0);opacity:1} }
 .mseal.pop { animation:medalIn .8s cubic-bezier(.2,1.3,.4,1); }
+
+/* ================= CERTIFICATE — formal design, WHS navy/light-blue ================= */
+.cert-wrap { position:relative; overflow:hidden; border-radius:1.1rem;
+  background:linear-gradient(175deg,#ffffff 0%,#e9f1fb 55%,#d1e6f6 100%);
+  border:3px solid #002066; box-shadow:0 22px 55px -22px rgba(0,32,102,.45), 0 2px 0 rgba(0,32,102,.06);
+  padding:2.2rem 1.25rem; }
+@media(min-width:768px){ .cert-wrap { padding:3.2rem 3rem; } }
+.dark .cert-wrap { background:linear-gradient(175deg,#0b1220 0%,#0e1b30 55%,#122544 100%); border-color:#5b83c4; }
+.cert-inline-frame { position:absolute; inset:.6rem; border:1.5px solid #c5a059; border-radius:.75rem; opacity:.55; pointer-events:none; }
+.dark .cert-inline-frame { opacity:.4; }
+.cert-corner { position:absolute; width:26px; height:26px; border:#c5a059 solid; opacity:.9; pointer-events:none; }
+.cert-corner.tl { top:.6rem; left:.6rem; border-width:3px 0 0 3px; border-top-left-radius:.5rem; }
+.cert-corner.tr { top:.6rem; right:.6rem; border-width:3px 3px 0 0; border-top-right-radius:.5rem; }
+.cert-corner.bl { bottom:.6rem; left:.6rem; border-width:0 0 3px 3px; border-bottom-left-radius:.5rem; }
+.cert-corner.br { bottom:.6rem; right:.6rem; border-width:0 3px 3px 0; border-bottom-right-radius:.5rem; }
+
+.cert-crest { width:4.6rem; height:4.6rem; margin:0 auto .5rem; color:#002066; }
+.dark .cert-crest { color:#a8c6ef; }
+.cert-crest svg { width:100%; height:100%; }
+.cert-wordmark { font-weight:900; font-size:1.55rem; letter-spacing:.03em; color:#002066; line-height:1.1; }
+@media(min-width:768px){ .cert-wordmark { font-size:1.85rem; } }
+.dark .cert-wordmark { color:#dbeafe; }
+.cert-wise { font-family:'JetBrains Mono',monospace; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase;
+  color:#8b6508; font-weight:700; margin-top:.3rem; }
+.dark .cert-wise { color:#fde047; }
+.cert-rule { width:120px; height:3px; margin:.85rem auto; border-radius:2px;
+  background:linear-gradient(90deg,transparent,#c5a059,transparent); }
+.cert-eyebrow { font-family:'JetBrains Mono',monospace; font-size:.78rem; letter-spacing:.3em; text-transform:uppercase;
+  color:#002066; font-weight:700; }
+.dark .cert-eyebrow { color:#93c5fd; }
+
+.cert-for { font-size:1rem; font-style:italic; color:#3b556f; margin-top:1.6rem; }
+.dark .cert-for { color:#9db8dd; }
+.cert-name-input { display:block; margin:.5rem auto 0; text-align:center; font-weight:800; font-size:1.9rem;
+  color:#002066; background:transparent; border:0; border-bottom:2.5px solid #c5a059; padding:.3rem .5rem;
+  max-width:26rem; width:100%; font-family:'Manrope',sans-serif; }
+@media(min-width:768px){ .cert-name-input { font-size:2.5rem; } }
+.cert-name-input:focus { outline:none; border-color:#002066; }
+.dark .cert-name-input { color:#dbeafe; }
+.cert-subject { font-size:.98rem; color:#3b556f; max-width:34rem; margin:.9rem auto 0; line-height:1.55; }
+.dark .cert-subject { color:#a9c3e5; }
+.cert-subject b { color:#002066; } .dark .cert-subject b { color:#dbeafe; }
+.cert-pill { display:inline-block; font-family:'JetBrains Mono',monospace; font-size:.7rem; letter-spacing:.12em;
+  text-transform:uppercase; font-weight:700; color:#002066; background:#d1e6f6; border:1px solid #9fc3e6;
+  border-radius:9999px; padding:.35rem 1rem; margin-top:.9rem; }
+.dark .cert-pill { color:#dbeafe; background:#12305c; border-color:#3b5f96; }
+
+.cert-headline { font-weight:900; font-size:1.7rem; color:#002066; margin-top:1.9rem; line-height:1.15; }
+@media(min-width:768px){ .cert-headline { font-size:2.15rem; } }
+.dark .cert-headline { color:#dbeafe; }
+.cert-headline.done { color:#8b6508; }
+.dark .cert-headline.done { color:#fde047; }
+.cert-subline { color:#3b556f; max-width:30rem; margin:.5rem auto 0; font-size:.95rem; }
+.dark .cert-subline { color:#a9c3e5; }
+
+.cert-stat { border-radius:.6rem; padding:.9rem; text-align:center; background:#fff; border:1.5px solid #bcd4ee; }
+.dark .cert-stat { background:#0f1e36; border-color:#2c4a78; }
+.cert-stat .v { font-family:'JetBrains Mono',monospace; font-weight:800; font-size:1.5rem; color:#002066; }
+.dark .cert-stat .v { color:#93c5fd; }
+.cert-stat .l { font-family:'JetBrains Mono',monospace; font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; color:#64748b; margin-top:.2rem; }
+.dark .cert-stat .l { color:#94a3b8; }
+
+.cert-foot { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:.6rem;
+  margin-top:1.8rem; padding-top:1rem; border-top:1.5px dashed #9fc3e6; text-align:left; }
+.dark .cert-foot { border-top-color:#3b5f96; }
+.cert-sign { font-size:.72rem; color:#64748b; }
+.dark .cert-sign { color:#a9c3e5; }
+.cert-sign .line { display:inline-block; width:8.5rem; border-bottom:1px solid #9fc3e6; margin-right:.4rem; height:1rem; }
+.dark .cert-sign .line { border-color:#3b5f96; }
+.cert-idline { font-family:'JetBrains Mono',monospace; font-size:.68rem; color:#64748b; text-align:right; }
+.dark .cert-idline { color:#a9c3e5; }
+
 
 /* locked strands */
 .lockwrap { position:relative; }
@@ -427,7 +499,7 @@ input[type=range] { height:1.5rem; }
 
       <div class="bg-black/20 backdrop-blur-sm border border-white/20 p-2 md:p-3 rounded-xl text-center shadow-inner min-w-[90px]">
         <div class="text-[10px] uppercase tracking-widest text-blue-200 font-bold mb-1">Badges</div>
-        <div class="text-lg md:text-xl font-black text-[#c5a059] leading-none"><span id="badge-count">0</span>/14</div>
+        <div class="text-lg md:text-xl font-black text-[#c5a059] leading-none"><span id="badge-count">0</span>/<span id="badge-total">17</span></div>
         <div class="text-[9px] md:text-[10px] text-blue-100 mt-1" id="rank-name">Trainee</div>
       </div>
     </div>
@@ -456,7 +528,7 @@ input[type=range] { height:1.5rem; }
   <button role="tab" aria-selected="false" class="nav-btn text-blue-700 dark:text-blue-400 font-bold" data-view="reading">🔎 Investigate <span class="font-mono text-[10px] opacity-70">4</span></button>
   <button role="tab" aria-selected="false" class="nav-btn text-emerald-700 dark:text-emerald-400 font-bold" data-view="numeracy">📊 Analyse <span class="font-mono text-[10px] opacity-70">5</span></button>
   <button role="tab" aria-selected="false" class="nav-btn text-whs-goldtext dark:text-yellow-400 font-bold" data-view="writing">✍️ Communicate <span class="font-mono text-[10px] opacity-70">4</span></button>
-  <button role="tab" aria-selected="false" class="nav-btn text-rose-600 dark:text-rose-400 font-bold" data-view="debrief">🏅 Debrief</button>
+  <button role="tab" aria-selected="false" class="nav-btn text-rose-600 dark:text-rose-400 font-bold" data-view="debrief">🎓 Certificate</button>
 </nav>
 
 <main>
@@ -1464,42 +1536,53 @@ input[type=range] { height:1.5rem; }
 
 <!-- ============ VIEW: DEBRIEF ============ -->
 <div class="view hidden space-y-6" id="view-debrief" role="tabpanel">
-  <div id="certBlock" class="glass-card p-6 md:p-10 text-center relative overflow-hidden">
-    <div class="absolute inset-3 border-2 border-whs-gold opacity-30 rounded-xl pointer-events-none"></div>
+  <div id="certBlock" class="cert-wrap">
+    <div class="cert-inline-frame"></div>
+    <div class="cert-corner tl"></div><div class="cert-corner tr"></div>
+    <div class="cert-corner bl"></div><div class="cert-corner br"></div>
     <div class="relative">
-      <div class="w-24 h-[4.7rem] mx-auto mb-4 bg-white rounded-xl p-2 shadow text-whs-dark" id="certLogo"></div>
-      <div id="certMedals" class="cert-medals mb-2"></div>
-      <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-500 mt-5">Waiheke High School &middot; Certificate of Field Competence</div>
-      <h2 class="text-3xl md:text-5xl font-black text-whs-dark dark:text-blue-300 mt-2 mb-2" id="certTitle">Major awards outstanding</h2>
-      <p class="text-slate-600 dark:text-slate-400 max-w-md mx-auto mb-5" id="certLine">Earn every badge in Investigate, Analyse and Communicate to unlock all three major awards.</p>
-      <input id="certName" placeholder="Type your name" aria-label="Your name" class="text-center text-lg font-bold bg-transparent border-0 border-b-2 border-slate-300 dark:border-slate-600 focus:border-whs-gold focus:outline-none py-2 px-3 max-w-xs w-full text-whs-dark dark:text-blue-200">
+      <div class="cert-crest" id="certLogo"></div>
+      <div class="cert-wordmark">WAIHEKE HIGH SCHOOL</div>
+      <div class="cert-wise">Be Waiheke W.I.S.E.</div>
+      <div class="cert-rule"></div>
+      <div class="cert-eyebrow">Certificate of Achievement</div>
 
-      <div class="grid sm:grid-cols-3 gap-3 mt-8 text-left">
-        <div class="panel !bg-blue-50 dark:!bg-blue-900/20 !border-blue-200 dark:!border-blue-800">
-          <div class="font-mono text-3xl font-black text-whs-dark dark:text-blue-300 tabular-nums" id="statXP">0</div>
-          <div class="font-mono text-[10px] uppercase tracking-widest text-slate-500 mt-1">Total XP earned</div></div>
-        <div class="panel !bg-amber-50 dark:!bg-amber-900/20 !border-amber-200 dark:!border-amber-800">
-          <div class="font-mono text-3xl font-black text-whs-goldtext dark:text-yellow-400 tabular-nums" id="statBadges">0/14</div>
-          <div class="font-mono text-[10px] uppercase tracking-widest text-slate-500 mt-1">Badges collected</div></div>
-        <div class="panel !bg-emerald-50 dark:!bg-emerald-900/20 !border-emerald-200 dark:!border-emerald-800">
-          <div class="font-mono text-xl font-black text-emerald-700 dark:text-emerald-400" id="statRank">Trainee</div>
-          <div class="font-mono text-[10px] uppercase tracking-widest text-slate-500 mt-1">Current rank</div></div>
+      <div class="cert-for">This certifies that</div>
+      <input id="certName" placeholder="Type your name" aria-label="Your name" class="cert-name-input">
+
+      <p class="cert-subject">has undertaken the <b>Year 10 Geography</b> case study</p>
+      <div class="cert-pill">🌏 Myanmar Earthquake — Investigate · Analyse · Communicate</div>
+
+      <h2 class="cert-headline" id="certTitle">Major awards outstanding</h2>
+      <p class="cert-subline" id="certLine">Earn every badge in Investigate, Analyse and Communicate to unlock all three major awards.</p>
+
+      <div id="certMedals" class="cert-medals"></div>
+
+      <div class="grid sm:grid-cols-3 gap-3 mt-8">
+        <div class="cert-stat"><div class="v tabular-nums" id="statXP">0</div><div class="l">Total XP earned</div></div>
+        <div class="cert-stat"><div class="v tabular-nums" id="statBadges">0/17</div><div class="l">Badges collected</div></div>
+        <div class="cert-stat"><div class="v" id="statRank">Trainee</div><div class="l">Current rank</div></div>
       </div>
 
-      <div class="flex flex-wrap gap-3 justify-center mt-7 no-print">
-        <button id="printCert" class="px-5 py-2.5 bg-whs-dark hover:bg-blue-900 text-white font-bold rounded-lg text-sm transition shadow">🖨 Print / Save as PDF</button>
-        <button id="shareCert" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-sm transition shadow">📤 Share with my teacher</button>
-        <button id="downloadAll" class="px-5 py-2.5 border-2 border-whs-dark dark:border-blue-500 text-whs-dark dark:text-blue-300 font-bold rounded-lg text-sm hover:bg-blue-50 dark:hover:bg-blue-900/20 transition">⬇ Download my whole case study</button>
-        <button id="backupSave" class="px-5 py-2.5 border-2 border-emerald-600 text-emerald-700 dark:text-emerald-400 font-bold rounded-lg text-sm hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition">💾 Save a progress file</button>
-        <label class="px-5 py-2.5 border-2 border-emerald-600 text-emerald-700 dark:text-emerald-400 font-bold rounded-lg text-sm hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition cursor-pointer">
-          📂 Load a progress file<input type="file" id="backupLoad" accept=".json,application/json" class="hidden"></label>
-        <button id="switchUser" class="px-4 py-2.5 border-2 border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 font-bold rounded-lg text-xs hover:bg-slate-100 dark:hover:bg-slate-800 transition">Switch student</button>
-        <button id="resetAll" class="px-4 py-2.5 border-2 border-slate-300 dark:border-slate-600 text-slate-500 font-bold rounded-lg text-xs hover:bg-slate-100 dark:hover:bg-slate-800 transition">Reset everything</button>
+      <div class="cert-foot">
+        <div class="cert-sign">Teacher signature <span class="line"></span> Date <span class="line" style="width:5.5rem"></span></div>
+        <div class="cert-idline" id="certId"></div>
       </div>
-      <p class="font-mono text-[10px] text-slate-400 mt-3 no-print" id="shareHint">Share opens your device's share menu — send straight to Gmail, Google Classroom or Messages. Print / Save as PDF gives you a file to attach yourself.</p>
-      <p class="font-mono text-[10px] text-slate-400 mt-2" id="certId"></p>
     </div>
   </div>
+
+  <div class="flex flex-wrap gap-3 justify-center mt-6 no-print">
+    <button id="printCert" class="px-5 py-2.5 bg-whs-dark hover:bg-blue-900 text-white font-bold rounded-lg text-sm transition shadow">🖨 Print / Save as PDF</button>
+    <button id="emailCert" class="px-5 py-2.5 bg-[#EA4335] hover:brightness-110 text-white font-bold rounded-lg text-sm transition shadow">📧 Email my teacher (Gmail)</button>
+    <button id="downloadCertImg" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-sm transition shadow">🖼️ Download certificate image</button>
+    <button id="downloadAll" class="px-5 py-2.5 border-2 border-whs-dark dark:border-blue-500 text-whs-dark dark:text-blue-300 font-bold rounded-lg text-sm hover:bg-blue-50 dark:hover:bg-blue-900/20 transition">⬇ Download my whole case study</button>
+    <button id="backupSave" class="px-5 py-2.5 border-2 border-emerald-600 text-emerald-700 dark:text-emerald-400 font-bold rounded-lg text-sm hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition">💾 Save a progress file</button>
+    <label class="px-5 py-2.5 border-2 border-emerald-600 text-emerald-700 dark:text-emerald-400 font-bold rounded-lg text-sm hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition cursor-pointer">
+      📂 Load a progress file<input type="file" id="backupLoad" accept=".json,application/json" class="hidden"></label>
+    <button id="switchUser" class="px-4 py-2.5 border-2 border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 font-bold rounded-lg text-xs hover:bg-slate-100 dark:hover:bg-slate-800 transition">Switch student</button>
+    <button id="resetAll" class="px-4 py-2.5 border-2 border-slate-300 dark:border-slate-600 text-slate-500 font-bold rounded-lg text-xs hover:bg-slate-100 dark:hover:bg-slate-800 transition">Reset everything</button>
+  </div>
+  <p class="font-mono text-[10px] text-slate-400 mt-2 text-center no-print" id="shareHint">Email opens a pre-filled Gmail draft — just add your teacher's address. Download saves an image you can attach in any mail app.</p>
 
 </div>
 
@@ -2021,6 +2104,7 @@ function paintBadges(){
       <div class="mseal-cap">${have}/${m.of.length}</div></div>`;}).join('');
   const n=BADGES.filter(b=>S.badges[b.id]).length;
   $('#badge-count').textContent=n;
+  const bt=$('#badge-total'); if(bt) bt.textContent=BADGES.length;
   const sb=$('#statBadges'); if(sb) sb.textContent=n+'/'+BADGES.length;
   $$('.badge-chip').forEach(c=>{
     const b=BADGES.find(x=>x.id===c.dataset.chip), got=!!S.badges[c.dataset.chip];
@@ -2998,11 +3082,13 @@ function paintDebrief(){
       <div class="mseal ${got?'earned':''}">${medalSVG(m,got,have,'cert')}</div>
       <div class="cert-medal-label">${have}/${m.of.length}</div></div>`;
   }).join('');
-  $('#certTitle').textContent=all?'Field Seismologist':(mAll?`All 3 major awards earned`:mh?`${mh} of ${MASTERS.length} major awards earned`:'Major awards outstanding');
-  $('#certLine').textContent=all?'Every task completed across briefing, reading, numeracy and writing. Print this page or download your work.'
-    :mAll?`All three major awards are earned — ${BADGES.length-n} smaller badge${BADGES.length-n===1?'':'s'} still to go for full completion.`
+  const ct=$('#certTitle');
+  ct.textContent=all?'🎉 Congratulations!':(mAll?`All 3 major awards earned!`:mh?`${mh} of 3 major awards earned`:'Major awards outstanding');
+  ct.classList.toggle('done',all||mAll);
+  $('#certLine').textContent=all?'You have completed every task in the Myanmar Earthquake Case Study — print this page or download your work.'
+    :mAll?`${BADGES.length-n} smaller badge${BADGES.length-n===1?'':'s'} still to go for full completion.`
     :`Earn every badge in a strand to unlock its major award. ${BADGES.length-n} badge${BADGES.length-n===1?'':'s'} to go.`;
-  const ci=$('#certId'); if(ci) ci.textContent='Certificate ID '+certId();
+  const ci=$('#certId'); if(ci) ci.textContent='Certificate ID '+certId()+'  ·  '+new Date().toLocaleDateString('en-NZ');
 }
 function certId(){
   const n=BADGES.filter(b=>S.badges[b.id]).length;
@@ -3020,24 +3106,138 @@ function certShareText(){
   const n=BADGES.filter(b=>S.badges[b.id]).length;
   const who=S.name||'A student';
   const awards=mh.length?mh.map(m=>m.word).join(', '):'none yet';
-  return `🎓 ${who} — Myanmar Earthquake Case Study\n`
-    +`Major awards earned: ${mh.length}/${MASTERS.length} (${awards})\n`
-    +`Badges: ${n}/${BADGES.length} · Rank: ${rankName()} · ${S.xp} XP\n`
-    +`Certificate ID: ${certId()}\n`
-    +`— sent from the Myanmar Earthquake Case Study app`;
+  return `Kia ora,\n\nHere is my certificate from the Myanmar Earthquake Case Study — Year 10 Geography.\n\n`
+    +`Student: ${who}\n`
+    +`Major awards earned: ${mh.length}/3 (${awards})\n`
+    +`Badges collected: ${n}/${BADGES.length}\n`
+    +`Rank: ${rankName()}  ·  XP: ${S.xp}\n`
+    +`Certificate ID: ${certId()}\n\n`
+    +`I have attached/downloaded my certificate image — please find it attached, or I can show you on screen.\n\n`
+    +`Ngā mihi,\n${who}`;
 }
-async function shareCertificate(){
-  const text=certShareText();
-  if(navigator.share){
-    try{ await navigator.share({title:'My Myanmar Earthquake Case Study certificate', text}); return; }
-    catch(e){ if(e && e.name==='AbortError') return; }
+function emailTeacherGmail(){
+  const who=S.name||'A student';
+  const subject=`${who} — Myanmar Earthquake Case Study Certificate`;
+  const body=certShareText();
+  const url='https://mail.google.com/mail/?view=cm&fs=1&su='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  window.open(url,'_blank','noopener');
+  toast('Add your teacher\u2019s address and hit send','Gmail draft opened','📧');
+}
+
+/* ---- downloadable certificate image (canvas — no external libraries, no tainted-canvas risk) ---- */
+function loadLogoImage(color){
+  return new Promise((resolve,reject)=>{
+    const src=$('.whs-logo-src');
+    if(!src){ resolve(null); return; }
+    const clone=src.cloneNode(true);
+    clone.classList.remove('whs-logo-src');
+    clone.removeAttribute('class');
+    clone.style.color=color;
+    clone.setAttribute('width','200'); clone.setAttribute('height','171');
+    const xml=new XMLSerializer().serializeToString(clone);
+    const img=new Image();
+    img.onload=()=>resolve(img);
+    img.onerror=reject;
+    img.src='data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(xml)));
+  });
+}
+function roundRect(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+function centerText(ctx,text,x,y,opts={}){
+  ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+  ctx.font=(opts.weight||'400')+' '+(opts.size||20)+'px '+(opts.font||'Arial, Helvetica, sans-serif');
+  ctx.fillStyle=opts.color||'#002066';
+  if(opts.spacing){
+    let total=0; for(const ch of text) total+=ctx.measureText(ch).width+opts.spacing;
+    total-=opts.spacing;
+    let cx=x-total/2;
+    for(const ch of text){ ctx.textAlign='left'; ctx.fillText(ch,cx,y); cx+=ctx.measureText(ch).width+opts.spacing; }
+    ctx.textAlign='center';
+  } else {
+    ctx.fillText(text,x,y);
   }
-  try{
-    await navigator.clipboard.writeText(text);
-    toast('Paste it into an email or a Google Classroom comment to your teacher','Copied to clipboard','📋');
-  }catch(e){
-    alert(text);
-  }
+}
+async function downloadCertificateImage(){
+  const W=1200,H=820;
+  const canvas=document.createElement('canvas'); canvas.width=W; canvas.height=H;
+  const ctx=canvas.getContext('2d');
+  const NAVY='#002066', GOLD='#c5a059', LIGHT='#d1e6f6', SLATE='#3b556f';
+
+  ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,W,H);
+  const grad=ctx.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0,'#ffffff'); grad.addColorStop(0.55,'#e9f1fb'); grad.addColorStop(1,LIGHT);
+  ctx.fillStyle=grad; roundRect(ctx,20,20,W-40,H-40,22); ctx.fill();
+  ctx.lineWidth=5; ctx.strokeStyle=NAVY; roundRect(ctx,20,20,W-40,H-40,22); ctx.stroke();
+  ctx.lineWidth=1.5; ctx.strokeStyle=GOLD; ctx.globalAlpha=.6;
+  roundRect(ctx,36,36,W-72,H-72,16); ctx.stroke(); ctx.globalAlpha=1;
+
+  let logo=null; try{ logo=await loadLogoImage(NAVY); }catch(e){}
+  const cx=W/2;
+  if(logo){ const lw=90, lh=lw*(1754/2050); ctx.drawImage(logo, cx-lw/2, 62, lw, lh); }
+
+  centerText(ctx,'WAIHEKE HIGH SCHOOL', cx, 200, {size:34, weight:'900', color:NAVY});
+  centerText(ctx,'BE WAIHEKE W.I.S.E.', cx, 226, {size:13, weight:'700', color:'#8b6508', spacing:2.5});
+
+  ctx.strokeStyle=GOLD; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(cx-70,246); ctx.lineTo(cx+70,246); ctx.stroke();
+  centerText(ctx,'CERTIFICATE OF ACHIEVEMENT', cx, 272, {size:14, weight:'700', color:NAVY, spacing:3.5});
+
+  centerText(ctx,'This certifies that', cx, 315, {size:17, color:SLATE});
+  const who=(S.name&&S.name.trim())?S.name.trim():'Your name here';
+  centerText(ctx,who, cx, 365, {size:44, weight:'800', color:NAVY});
+  ctx.strokeStyle=GOLD; ctx.lineWidth=2; ctx.beginPath();
+  const nw=Math.min(ctx.measureText(who).width+40, 520);
+  ctx.moveTo(cx-nw/2,378); ctx.lineTo(cx+nw/2,378); ctx.stroke();
+
+  centerText(ctx,'has undertaken the Year 10 Geography case study', cx, 408, {size:15.5, color:SLATE});
+  centerText(ctx,'MYANMAR EARTHQUAKE — INVESTIGATE · ANALYSE · COMMUNICATE', cx, 432, {size:12, weight:'700', color:NAVY, spacing:1});
+
+  const n=BADGES.filter(b=>S.badges[b.id]).length, all=n===BADGES.length;
+  const mh=MASTERS.filter(m=>S.badges[m.id]).length;
+  const headline=all?'Congratulations!':(mh===3?'All 3 major awards earned!':mh?`${mh} of 3 major awards earned`:'Major awards outstanding');
+  centerText(ctx,headline, cx, 475, {size:24, weight:'800', color: (all||mh===3)?'#8b6508':NAVY});
+
+  const METAL2={bronze:['#f0c48a','#a9701f'],silver:['#f4f7fb','#8794a5'],gold:['#fdf0a8','#c5941f']};
+  const mx=[cx-330,cx,cx+330], my=560, mr=72;
+  MASTERS.forEach((m,i)=>{
+    const got=!!S.badges[m.id];
+    const x=mx[i];
+    const rg=ctx.createRadialGradient(x-20,my-25,8,x,my,mr);
+    if(got){ const[a,b]=METAL2[m.tone]; rg.addColorStop(0,a); rg.addColorStop(1,b); }
+    else { rg.addColorStop(0,'#e2e8f0'); rg.addColorStop(1,'#94a3b8'); }
+    ctx.beginPath(); ctx.arc(x,my,mr,0,Math.PI*2); ctx.fillStyle=rg; ctx.fill();
+    ctx.lineWidth=3; ctx.strokeStyle=got?'#fff':'#cbd5e1'; ctx.stroke();
+    centerText(ctx, got?'\u2605':'\u{1F512}', x, my+10, {size:34, color: got?'#fff':'#64748b'});
+    centerText(ctx, m.word, x, my+mr+26, {size:13, weight:'800', color: got?'#8b6508':'#94a3b8', spacing:1});
+    const have=m.of.filter(k=>S.badges[k]).length;
+    centerText(ctx, have+'/'+m.of.length, x, my+mr+44, {size:11, color:'#94a3b8'});
+  });
+
+  const stats=[['Total XP',String(S.xp)],['Badges',n+'/'+BADGES.length],['Rank',rankName()]];
+  const sw=260, sx0=cx-sw*1.5-16, sy=678, sh=64;
+  stats.forEach((s,i)=>{
+    const x=sx0+i*(sw+16);
+    ctx.fillStyle='#ffffff'; roundRect(ctx,x,sy,sw,sh,8); ctx.fill();
+    ctx.lineWidth=1.5; ctx.strokeStyle='#bcd4ee'; roundRect(ctx,x,sy,sw,sh,8); ctx.stroke();
+    centerText(ctx,s[1],x+sw/2,sy+34,{size:20,weight:'800',color:NAVY});
+    centerText(ctx,s[0].toUpperCase(),x+sw/2,sy+52,{size:10,weight:'700',color:'#64748b',spacing:1});
+  });
+
+  ctx.strokeStyle='#9fc3e6'; ctx.setLineDash([4,4]); ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(64,764); ctx.lineTo(W-64,764); ctx.stroke(); ctx.setLineDash([]);
+  ctx.textAlign='left'; ctx.font='400 12px Arial'; ctx.fillStyle='#64748b';
+  ctx.fillText('Teacher signature ___________________   Date ________', 64, 792);
+  ctx.textAlign='right'; ctx.fillText('Certificate ID '+certId()+'  ·  '+new Date().toLocaleDateString('en-NZ'), W-64, 792);
+
+  const a=document.createElement('a');
+  a.href=canvas.toDataURL('image/png');
+  a.download='myanmar-certificate-'+(who.toLowerCase().replace(/[^a-z0-9]+/g,'-')||'student')+'.png';
+  a.click();
+  toast('Attach it to an email or upload it to Google Classroom','Certificate image downloaded','🖼️');
 }
 function esc(s){return (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))}
 function downloadWork(full){
@@ -3220,7 +3420,8 @@ function bootUI(){
   $('#writeDownload').addEventListener('click',()=>downloadWork(false));
   $('#downloadAll').addEventListener('click',()=>downloadWork(true));
   $('#printCert').addEventListener('click',printCertificate);
-  $('#shareCert').addEventListener('click',shareCertificate);
+  $('#emailCert').addEventListener('click',emailTeacherGmail);
+  $('#downloadCertImg').addEventListener('click',downloadCertificateImage);
   $('#signinGo').addEventListener('click',()=>useProfile($('#signinName').value));
   $('#signinName').addEventListener('keydown',e=>{if(e.key==='Enter')useProfile($('#signinName').value);});
   $('#switchUser').addEventListener('click',openSignIn);
